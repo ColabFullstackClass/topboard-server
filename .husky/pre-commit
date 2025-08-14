@@ -1,0 +1,18 @@
+#!/bin/sh
+echo "Running Pre-Commit Hook..."
+
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+if [ "$CURRENT_BRANCH" = "main" ]; then
+  echo "You are on the 'main' branch (develop). Please commit to a feature branch instead."
+  exit 1
+fi
+
+echo "Building the project..."
+npm run build || { echo "Build failed. Commit aborted."; exit 1; }
+
+echo "Running ESLint..."
+pnpm lint || { echo "Lint errors found. Commit aborted."; exit 1; }
+
+echo "Running Prettier & ESLint on staged files..."
+npx lint-staged
