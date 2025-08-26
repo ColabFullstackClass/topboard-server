@@ -2,7 +2,7 @@ import 'express';
 import express, { Application } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import appRoutes from '.';
+import userRouter from './api/v1/routes/usersRouter';
 import rootRoutes from './api/root/root.controller';
 
 const app: Application = express();
@@ -14,5 +14,5 @@ app.use(express.json()); //normal shi
 app.use(express.urlencoded({ extended: true }));
 //add all them routes here
 app.use(rootRoutes); // this contains the routes localhost:port/ and localhost:port/health
-app.use('/api', appRoutes);
+app.use('/api/v1/users', userRouter);
 export default app;

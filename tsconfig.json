@@ -5,11 +5,13 @@
     "rootDir": "src",
     "outDir": "dist",
     "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "removeComments": true
   },
-  "include": ["src"],
+  "include": ["src", "types/env.d.ts"],
   "exclude": ["node_modules", "dist"]
 }
-//please leave
