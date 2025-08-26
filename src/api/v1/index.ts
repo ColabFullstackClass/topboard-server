@@ -1,7 +1,7 @@
 //this is where we are collecting the v1 routes
 
 import { Router } from 'express';
-import demoRouter from './routes/demo.routes';
+import demoRouter from './routes/usersRouter';
 
 // we want our apis to be localhost:port/api/v1/endpoints
 //the v1 is versioning it, so we can have v1 and so on
